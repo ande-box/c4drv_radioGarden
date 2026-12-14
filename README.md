@@ -1,2 +1,1 @@
-# drwc4
-an application guide of how to create a c4 driver
+Radio Garden for Control4 — browse and play live radio from around the world through radio.garden. Browse by country and city, search by station name, paste any stream URL, save your own stations, mark favourites, and recall recently played. Now Playing shows station logos and per-track cover art, with skip, resume, room favourites and a full automation API (commands + variables) for programming and voice control.
