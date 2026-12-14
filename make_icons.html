@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Radio Garden – www icon tree</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+  body{font-family:Segoe UI,Arial,sans-serif;background:#101418;color:#dfe8e2;text-align:center;padding:30px}
+  canvas{width:140px;height:140px}
+  button{background:#2FE066;border:0;color:#08130c;font-weight:600;padding:12px 18px;border-radius:8px;cursor:pointer;font-size:15px}
+  small{color:#9fb3a8}
+</style>
+</head>
+<body>
+<h2>Radio Garden – device / branding icons</h2>
+<p><small>Downloads radiogarden_www.zip containing www/composer and www/icons/device + www/icons/branding at all Control4 sizes.<br>Needs internet once (JSZip CDN). Extract it into D:\drwc4\radiogarden.</small></p>
+<canvas id="prev" width="140" height="140"></canvas><br><br>
+<button id="go">Download radiogarden_www.zip</button>
+<script>
+function makeIcon(S){
+  var cv=document.createElement("canvas");cv.width=cv.height=S;
+  var x=cv.getContext("2d"),c=S/2,R=S*0.48,r=S*0.335;
+  x.beginPath();x.arc(c,c,R,0,7);x.fillStyle="#0D1411";x.fill();
+  var t=0.35,ct=Math.cos(t),st=Math.sin(t),stations=[];
+  for(var lat=-75;lat<=75;lat+=15){
+    var phi=lat*Math.PI/180;
+    for(var lon=0;lon<360;lon+=15){
+      var lam=lon*Math.PI/180;
+      var X=Math.cos(phi)*Math.sin(lam),Y=Math.sin(phi),Z=Math.cos(phi)*Math.cos(lam);
+      var y2=Y*ct-Z*st,z2=Y*st+Z*ct;
+      if(z2<=0.05)continue;
+      var px=c+r*X,py=c-r*y2;
+      x.beginPath();x.arc(px,py,S*0.013,0,7);x.fillStyle="#2FE066";x.fill();
+      if((lat+lon)%45===0&&z2>0.35)stations.push([px,py]);
+    }
+  }
+  for(var i=0;i<stations.length;i+=3){
+    x.beginPath();x.arc(stations[i][0],stations[i][1],S*0.022,0,7);x.fillStyle="#8CFFB0";x.fill();
+  }
+  if(stations.length){
+    var s0=stations[Math.floor(stations.length/2)];
+    x.beginPath();x.arc(s0[0],s0[1],S*0.045,0,7);
+    x.lineWidth=Math.max(1.5,S*0.012);x.strokeStyle="#EAF6EE";x.stroke();
+  }
+  return cv;
+}
+document.getElementById("prev").getContext("2d").drawImage(makeIcon(140),0,0);
+document.getElementById("go").onclick=function(){
+  var sizes=[20,30,40,50,60,70,80,90,100,110,120,130,140,150,300,400];
+  var zip=new JSZip();
+  function put(path,S){zip.file(path,makeIcon(S).toDataURL("image/png").split(",")[1],{base64:true});}
+  sizes.forEach(function(S){
+    put("www/icons/device/device_"+S+".png",S);
+    put("www/icons/branding/branding_"+S+".png",S);
+  });
+  put("www/composer/device_sm.png",70);
+  put("www/composer/device_lg.png",280);
+  zip.generateAsync({type:"blob"}).then(function(b){
+    var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="radiogarden_www.zip";a.click();
+  });
+};
+</script>
+</body>
+</html>
