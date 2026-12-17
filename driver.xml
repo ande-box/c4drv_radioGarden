@@ -1,0 +1,383 @@
+<devicedata>
+  <copyright>Copyright 2026</copyright>
+  <creator>QWEN/ande-box</creator>
+  <manufacturer>ande-box</manufacturer>
+  <name>Radio Garden</name>
+  <model>Radio Garden</model>
+  <created>11/25/2026 12:00 PM</created>
+  <modified>12/05/2026 10:00 PM</modified>
+  <version>36</version>
+  <control>lua_gen</control>
+  <driver>DriverWorks</driver>
+  <small image_source="c4z">composer/device_sm.png</small>
+  <large image_source="c4z">composer/device_lg.png</large>
+  <composer_categories><category>Audio/Video</category></composer_categories>
+  <config>
+    <script file="driver.lua"/>
+    <documentation file="www/documentation.html"/>
+    <properties>
+      <property><name>API Server</name><type>STRING</type><default>https://radio.garden/api</default><readonly>false</readonly></property>
+      <property><name>Debug Mode</name><type>LIST</type><items><item>Off</item><item>On</item></items><default>On</default><readonly>false</readonly></property>
+      <property><name>History After Seconds</name><type>RANGED_INTEGER</type><minimum>0</minimum><maximum>3600</maximum><default>600</default><readonly>false</readonly></property>
+      <property><name>Station Logos</name><type>LIST</type><items><item>On</item><item>Off</item></items><default>On</default><readonly>false</readonly></property>
+      <property><name>Track Artwork</name><type>LIST</type><items><item>On</item><item>Off</item></items><default>On</default><readonly>false</readonly></property>
+      <property><name>Driver Version</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <property><name>Places Loaded</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <property><name>Last Update</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <property><name>Last Error</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <property><name>Track Info Error</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <!-- Navigator input buffers (TextField bindings); not editable in Composer -->
+      <property><name>StationName</name><type>STRING</type><default></default><readonly>true</readonly></property>
+      <property><name>StationUrl</name><type>STRING</type><default></default><readonly>true</readonly></property>
+    </properties>
+	<actions>
+      <action><name>Refresh Places Catalogue</name><command>REFRESH_PLACES</command></action>
+      <action><name>Print Driver Status</name><command>PRINT_STATUS</command></action>
+    </actions>
+  </config>
+  <proxies qty="1">
+    <proxy proxybindingid="5001" name="Radio Garden" image_source="c4z" small_image="composer/device_sm.png" large_image="composer/device_lg.png">media_service</proxy>
+  </proxies>
+  <connections>
+    <connection>
+      <id>5001</id><facing>6</facing><connectionname>Radio Garden</connectionname><type>2</type>
+      <consumer>False</consumer><audiosource>False</audiosource><videosource>False</videosource><linelevel>False</linelevel>
+      <classes><class><classname>MediaService</classname></class></classes>
+    </connection>
+    <connection>
+      <id>3001</id><facing>6</facing><connectionname>Digital Audio Client</connectionname><type>6</type>
+      <consumer>True</consumer><audiosource>False</audiosource><videosource>False</videosource><linelevel>True</linelevel>
+      <classes><class><autobind>True</autobind><classname>DIGITAL_AUDIO_CLIENT</classname></class></classes>
+    </connection>
+    <connection>
+      <id>4100</id><facing>6</facing><connectionname>Digital Audio</connectionname><type>6</type>
+      <consumer>False</consumer><audiosource>True</audiosource><videosource>False</videosource><linelevel>True</linelevel>
+      <classes><class><autobind>True</autobind><classname>DIGITAL_AUDIO_SERVER</classname></class></classes>
+    </connection>
+  </connections>
+  <capabilities>
+    <digital_audio_support>True</digital_audio_support>
+    <UI xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" proxybindingid="5001">
+      <DeviceIcon>device</DeviceIcon>
+      <BrandingIcon>branding</BrandingIcon>
+      <Icons>
+        <IconGroup id="device">
+          <Icon width="20" height="20">controller://driver/radiogarden/icons/device/device_20.png</Icon>
+          <Icon width="30" height="30">controller://driver/radiogarden/icons/device/device_30.png</Icon>
+          <Icon width="40" height="40">controller://driver/radiogarden/icons/device/device_40.png</Icon>
+          <Icon width="50" height="50">controller://driver/radiogarden/icons/device/device_50.png</Icon>
+          <Icon width="60" height="60">controller://driver/radiogarden/icons/device/device_60.png</Icon>
+          <Icon width="70" height="70">controller://driver/radiogarden/icons/device/device_70.png</Icon>
+          <Icon width="80" height="80">controller://driver/radiogarden/icons/device/device_80.png</Icon>
+          <Icon width="90" height="90">controller://driver/radiogarden/icons/device/device_90.png</Icon>
+          <Icon width="100" height="100">controller://driver/radiogarden/icons/device/device_100.png</Icon>
+          <Icon width="110" height="110">controller://driver/radiogarden/icons/device/device_110.png</Icon>
+          <Icon width="120" height="120">controller://driver/radiogarden/icons/device/device_120.png</Icon>
+          <Icon width="130" height="130">controller://driver/radiogarden/icons/device/device_130.png</Icon>
+          <Icon width="140" height="140">controller://driver/radiogarden/icons/device/device_140.png</Icon>
+          <Icon width="150" height="150">controller://driver/radiogarden/icons/device/device_150.png</Icon>
+          <Icon width="300" height="300">controller://driver/radiogarden/icons/device/device_300.png</Icon>
+          <Icon width="400" height="400">controller://driver/radiogarden/icons/device/device_400.png</Icon>
+        </IconGroup>
+        <IconGroup id="branding">
+          <Icon width="20" height="20">controller://driver/radiogarden/icons/branding/branding_20.png</Icon>
+          <Icon width="30" height="30">controller://driver/radiogarden/icons/branding/branding_30.png</Icon>
+          <Icon width="40" height="40">controller://driver/radiogarden/icons/branding/branding_40.png</Icon>
+          <Icon width="50" height="50">controller://driver/radiogarden/icons/branding/branding_50.png</Icon>
+          <Icon width="60" height="60">controller://driver/radiogarden/icons/branding/branding_60.png</Icon>
+          <Icon width="70" height="70">controller://driver/radiogarden/icons/branding/branding_70.png</Icon>
+          <Icon width="80" height="80">controller://driver/radiogarden/icons/branding/branding_80.png</Icon>
+          <Icon width="90" height="90">controller://driver/radiogarden/icons/branding/branding_90.png</Icon>
+          <Icon width="100" height="100">controller://driver/radiogarden/icons/branding/branding_100.png</Icon>
+          <Icon width="110" height="110">controller://driver/radiogarden/icons/branding/branding_110.png</Icon>
+          <Icon width="120" height="120">controller://driver/radiogarden/icons/branding/branding_120.png</Icon>
+          <Icon width="130" height="130">controller://driver/radiogarden/icons/branding/branding_130.png</Icon>
+          <Icon width="140" height="140">controller://driver/radiogarden/icons/branding/branding_140.png</Icon>
+          <Icon width="150" height="150">controller://driver/radiogarden/icons/branding/branding_150.png</Icon>
+          <Icon width="300" height="300">controller://driver/radiogarden/icons/branding/branding_300.png</Icon>
+          <Icon width="400" height="400">controller://driver/radiogarden/icons/branding/branding_400.png</Icon>
+        </IconGroup>
+        <IconGroup id="np_save">
+          <Icon width="70" height="70">controller://driver/radiogarden/icons/tool_add_70.png</Icon>
+          <Icon width="140" height="140">controller://driver/radiogarden/icons/tool_add_140.png</Icon>
+        </IconGroup>
+      </Icons>
+      <Tabs>
+        <Tab><Id>Browse</Id><Name>Browse</Name><ScreenId>Browse</ScreenId></Tab>
+        <Tab><Id>MyStations</Id><Name>My Stations</Name><ScreenId>MyStations</ScreenId></Tab>
+      </Tabs>
+      <Search>
+        <Filters>
+          <SearchFilter><Id>name</Id><Name>Name</Name><ScreenId>Search</ScreenId></SearchFilter>
+        </Filters>
+        <History>
+          <DataCommand><Name>GetSearchHistory</Name><Type>PROTOCOL</Type></DataCommand>
+          <DeleteCommand>
+            <Name>DeleteSearchHistory</Name><Type>PROTOCOL</Type>
+            <Params><Param><Name>id</Name><Type>FIRST_SELECTED</Type><Value>id</Value></Param></Params>
+          </DeleteCommand>
+          <CanDelete><Property>candelete</Property><ValidValues><Value>true</Value></ValidValues></CanDelete>
+          <TextProperty>text</TextProperty>
+        </History>
+      </Search>
+      <Screens>
+        <Screen xsi:type="ListScreenType">
+          <Id>Browse</Id><PaginationStyle>NONE</PaginationStyle>
+          <DataCommand>
+            <Name>Browse</Name><Type>PROTOCOL</Type>
+            <Params>
+              <Param><Name>screenId</Name><Type>SYSTEM</Type><Value>screenId</Value></Param>
+              <Param><Name>screenDepth</Name><Type>SYSTEM</Type><Value>screenDepth</Value></Param>
+              <Param><Name>id</Name><Type>FIRST_SELECTED</Type><Value>id</Value></Param>
+              <Param><Name>itemType</Name><Type>FIRST_SELECTED</Type><Value>itemType</Value></Param>
+              <Param><Name>title</Name><Type>FIRST_SELECTED</Type><Value>title</Value></Param>
+            </Params>
+          </DataCommand>
+          <RequiresRefresh>true</RequiresRefresh>
+          <List>
+            <ItemDefaultActionProperty>default_action</ItemDefaultActionProperty>
+            <ItemActionIdsProperty>actions_list</ItemActionIdsProperty>
+            <TitleProperty>title</TitleProperty><SubTitleProperty>subtitle</SubTitleProperty>
+            <ImageProperty>image_list</ImageProperty>
+            <IsLink><Property>isLink</Property><ValidValues><Value>true</Value></ValidValues></IsLink>
+          </List>
+        </Screen>
+        <Screen xsi:type="ListScreenType">
+          <Id>Search</Id><PaginationStyle>NONE</PaginationStyle>
+          <DataCommand>
+            <Name>Search</Name><Type>PROTOCOL</Type>
+            <Params>
+              <Param><Name>search</Name><Type>SEARCH</Type></Param>
+              <Param><Name>id</Name><Type>FIRST_SELECTED</Type><Value>id</Value></Param>
+              <Param><Name>itemType</Name><Type>FIRST_SELECTED</Type><Value>itemType</Value></Param>
+              <Param><Name>title</Name><Type>FIRST_SELECTED</Type><Value>title</Value></Param>
+              <Param><Name>url</Name><Type>FIRST_SELECTED</Type><Value>url</Value></Param>
+              <Param><Name>image</Name><Type>FIRST_SELECTED</Type><Value>image</Value></Param>
+            </Params>
+          </DataCommand>
+          <RequiresRefresh>true</RequiresRefresh>
+          <List>
+            <ItemDefaultActionProperty>default_action</ItemDefaultActionProperty>
+            <ItemActionIdsProperty>actions_list</ItemActionIdsProperty>
+            <TitleProperty>title</TitleProperty><SubTitleProperty>subtitle</SubTitleProperty>
+            <ImageProperty>image_list</ImageProperty>
+            <IsLink><Property>isLink</Property><ValidValues><Value>true</Value></ValidValues></IsLink>
+          </List>
+        </Screen>
+        <Screen xsi:type="ListScreenType">
+          <Id>MyStations</Id><PaginationStyle>NONE</PaginationStyle>
+          <DataCommand><Name>GetMyStations</Name><Type>PROTOCOL</Type></DataCommand>
+          <RequiresRefresh>true</RequiresRefresh>
+          <List>
+            <ItemDefaultActionProperty>default_action</ItemDefaultActionProperty>
+            <ItemActionIdsProperty>actions_list</ItemActionIdsProperty>
+            <TitleProperty>title</TitleProperty><SubTitleProperty>subtitle</SubTitleProperty>
+            <ImageProperty>image_list</ImageProperty>
+            <IsLink><Property>isLink</Property><ValidValues><Value>true</Value></ValidValues></IsLink>
+            <IsHeader><Property>isHeader</Property><ValidValues><Value>true</Value></ValidValues></IsHeader>
+          </List>
+        </Screen>
+        <Screen xsi:type="ListScreenType">
+          <Id>ManageStationsList</Id><PaginationStyle>NONE</PaginationStyle>
+          <DataCommand><Name>GetManageStations</Name><Type>PROTOCOL</Type></DataCommand>
+          <RequiresRefresh>true</RequiresRefresh>
+          <List>
+            <ItemDefaultActionProperty>default_action</ItemDefaultActionProperty>
+            <ItemActionIdsProperty>actions_list</ItemActionIdsProperty>
+            <TitleProperty>title</TitleProperty><SubTitleProperty>subtitle</SubTitleProperty>
+            <ImageProperty>image_list</ImageProperty>
+            <IsHeader><Property>isHeader</Property><ValidValues><Value>true</Value></ValidValues></IsHeader>
+          </List>
+        </Screen>
+        <Screen xsi:type="ListScreenType">
+          <Id>FavoritesList</Id><PaginationStyle>NONE</PaginationStyle>
+          <DataCommand><Name>GetFavorites</Name><Type>PROTOCOL</Type></DataCommand>
+          <RequiresRefresh>true</RequiresRefresh>
+          <List>
+            <ItemDefaultActionProperty>default_action</ItemDefaultActionProperty>
+            <ItemActionIdsProperty>actions_list</ItemActionIdsProperty>
+            <TitleProperty>title</TitleProperty><SubTitleProperty>subtitle</SubTitleProperty>
+            <ImageProperty>image_list</ImageProperty>
+            <IsHeader><Property>isHeader</Property><ValidValues><Value>true</Value></ValidValues></IsHeader>
+          </List>
+        </Screen>
+        <Screen xsi:type="ListScreenType">
+          <Id>RecentList</Id><PaginationStyle>NONE</PaginationStyle>
+          <DataCommand><Name>GetRecent</Name><Type>PROTOCOL</Type></DataCommand>
+          <RequiresRefresh>true</RequiresRefresh>
+          <List>
+            <ItemDefaultActionProperty>default_action</ItemDefaultActionProperty>
+            <ItemActionIdsProperty>actions_list</ItemActionIdsProperty>
+            <TitleProperty>title</TitleProperty><SubTitleProperty>subtitle</SubTitleProperty>
+            <ImageProperty>image_list</ImageProperty>
+            <IsHeader><Property>isHeader</Property><ValidValues><Value>true</Value></ValidValues></IsHeader>
+          </List>
+        </Screen>
+        <Screen xsi:type="SettingsScreenType">
+          <Id>AddStation</Id>
+          <DataCommand><Name>GetAddStation</Name><Type>PROTOCOL</Type></DataCommand>
+          <Item><HeaderTxt>Enter a name and a stream URL</HeaderTxt></Item>
+          <Item><Label>Name</Label><TextField propertyName="StationName"/></Item>
+          <Item><Label>URL</Label><TextField propertyName="StationUrl"/></Item>
+          <Item><Button><Name>Save Station</Name><Command><Name>AddStation</Name><Type>PROTOCOL</Type></Command></Button></Item>
+        </Screen>
+        <Screen xsi:type="SettingsScreenType">
+          <Id>EditStation</Id>
+          <DataCommand><Name>GetEditStation</Name><Type>PROTOCOL</Type></DataCommand>
+          <Item><HeaderTxt>Edit station details</HeaderTxt></Item>
+          <Item><Label>Name</Label><TextField propertyName="StationName"/></Item>
+          <Item><Label>URL</Label><TextField propertyName="StationUrl"/></Item>
+          <Item><Button><Name>Save Changes</Name><Command><Name>SaveEditedStation</Name><Type>PROTOCOL</Type></Command></Button></Item>
+        </Screen>
+      </Screens>
+      <NowPlaying>
+        <List>
+          <ItemDefaultActionProperty>default_action</ItemDefaultActionProperty>
+          <ItemActionIdsProperty>actions_list</ItemActionIdsProperty>
+          <TitleProperty>title</TitleProperty><SubTitleProperty>subtitle</SubTitleProperty>
+          <ImageProperty>image_list</ImageProperty>
+        </List>
+        <ActionIds>SaveCurrent</ActionIds>
+      </NowPlaying>
+      <Actions>
+        <Action>
+          <Id>Open</Id><Name>Open</Name>
+          <Command>
+            <Name>Open</Name><Type>PROTOCOL</Type>
+            <Params>
+              <Param><Name>id</Name><Type>FIRST_SELECTED</Type><Value>id</Value></Param>
+              <Param><Name>itemType</Name><Type>FIRST_SELECTED</Type><Value>itemType</Value></Param>
+            </Params>
+          </Command>
+        </Action>
+        <Action>
+          <Id>PlayStation</Id><Name>Play</Name>
+          <Command>
+            <Name>PlayStation</Name><Type>PROTOCOL</Type>
+            <Params>
+              <Param><Name>id</Name><Type>FIRST_SELECTED</Type><Value>id</Value></Param>
+              <Param><Name>title</Name><Type>FIRST_SELECTED</Type><Value>title</Value></Param>
+              <Param><Name>image</Name><Type>FIRST_SELECTED</Type><Value>image</Value></Param>
+            </Params>
+          </Command>
+        </Action>
+        <Action>
+          <Id>PlayCustom</Id><Name>Play</Name>
+          <Command>
+            <Name>PlayCustom</Name><Type>PROTOCOL</Type>
+            <Params>
+              <Param><Name>url</Name><Type>FIRST_SELECTED</Type><Value>url</Value></Param>
+              <Param><Name>title</Name><Type>FIRST_SELECTED</Type><Value>title</Value></Param>
+              <Param><Name>id</Name><Type>FIRST_SELECTED</Type><Value>id</Value></Param>
+              <Param><Name>image</Name><Type>FIRST_SELECTED</Type><Value>image</Value></Param>
+            </Params>
+          </Command>
+        </Action>
+        <Action>
+          <Id>SaveUrl</Id><Name>Save to My Stations</Name>
+          <Command>
+            <Name>SaveUrl</Name><Type>PROTOCOL</Type>
+            <Params>
+              <Param><Name>url</Name><Type>FIRST_SELECTED</Type><Value>url</Value></Param>
+              <Param><Name>title</Name><Type>FIRST_SELECTED</Type><Value>title</Value></Param>
+              <Param><Name>image</Name><Type>FIRST_SELECTED</Type><Value>image</Value></Param>
+            </Params>
+          </Command>
+        </Action>
+        <Action>
+          <Id>ToggleFavorite</Id><Name>Add to Favorites</Name>
+          <Command>
+            <Name>ToggleFavorite</Name><Type>PROTOCOL</Type>
+            <Params>
+              <Param><Name>url</Name><Type>FIRST_SELECTED</Type><Value>url</Value></Param>
+              <Param><Name>title</Name><Type>FIRST_SELECTED</Type><Value>title</Value></Param>
+              <Param><Name>id</Name><Type>FIRST_SELECTED</Type><Value>id</Value></Param>
+              <Param><Name>image</Name><Type>FIRST_SELECTED</Type><Value>image</Value></Param>
+            </Params>
+          </Command>
+          <Filters>
+            <Filter>
+              <Type>Change</Type><Property>is_favorite</Property><Name>Remove from Favorites</Name>
+              <ValidValues><Value>true</Value></ValidValues>
+            </Filter>
+          </Filters>
+        </Action>
+        <Action>
+          <Id>ClearRecent</Id><Name>Clear history</Name>
+          <Command><Name>ClearRecent</Name><Type>PROTOCOL</Type></Command>
+        </Action>
+        <Action>
+          <Id>DeleteStation</Id><Name>Delete</Name>
+          <Command>
+            <Name>DeleteStation</Name><Type>PROTOCOL</Type>
+            <Params>
+              <Param><Name>id</Name><Type>FIRST_SELECTED</Type><Value>id</Value></Param>
+              <Param><Name>title</Name><Type>FIRST_SELECTED</Type><Value>title</Value></Param>
+            </Params>
+          </Command>
+        </Action>
+        <Action>
+          <Id>EditStation</Id><Name>Edit</Name>
+          <Command>
+            <Name>EditStation</Name><Type>PROTOCOL</Type>
+            <Params><Param><Name>id</Name><Type>FIRST_SELECTED</Type><Value>id</Value></Param></Params>
+          </Command>
+        </Action>
+        <Action>
+          <Id>FavoriteToRoom</Id><Name>Favorite to Room</Name>
+          <Command>
+            <Name>FavoriteToRoom</Name><Type>PROTOCOL</Type>
+            <Params>
+              <Param><Name>id</Name><Type>FIRST_SELECTED</Type><Value>id</Value></Param>
+              <Param><Name>title</Name><Type>FIRST_SELECTED</Type><Value>title</Value></Param>
+              <Param><Name>url</Name><Type>FIRST_SELECTED</Type><Value>url</Value></Param>
+              <Param><Name>image</Name><Type>FIRST_SELECTED</Type><Value>image</Value></Param>
+            </Params>
+          </Command>
+        </Action>
+        <Action>
+          <Id>SaveCurrent</Id><Name>Save to My Stations</Name><IconId>np_save</IconId>
+          <Command><Name>SaveCurrent</Name><Type>PROTOCOL</Type></Command>
+        </Action>
+      </Actions>
+      <FavoriteCommand>
+        <Name>PlayFavorite</Name><Type>PROTOCOL</Type>
+        <Params>
+          <Param><Name>url</Name><Type>FIRST_SELECTED</Type><Value>favoriteUrl</Value></Param>
+          <Param><Name>title</Name><Type>FIRST_SELECTED</Type><Value>favoriteTitle</Value></Param>
+          <Param><Name>image</Name><Type>FIRST_SELECTED</Type><Value>favoriteImage</Value></Param>
+        </Params>
+      </FavoriteCommand>
+      <Dashboard>
+        <Transport><Id>SkipRev</Id><ButtonType>SKIP_REV</ButtonType>
+          <ReleaseCommand><Name>SKIP_REV</Name><Type>PROTOCOL</Type></ReleaseCommand></Transport>
+        <Transport><Id>Play</Id><ButtonType>PLAY</ButtonType>
+          <ReleaseCommand><Name>PLAY</Name><Type>PROTOCOL</Type></ReleaseCommand></Transport>
+        <Transport><Id>Pause</Id><ButtonType>PAUSE</ButtonType>
+          <ReleaseCommand><Name>PAUSE</Name><Type>ROOM</Type></ReleaseCommand></Transport>
+        <Transport><Id>Stop</Id><ButtonType>STOP</ButtonType>
+          <ReleaseCommand><Name>STOP</Name><Type>ROOM</Type></ReleaseCommand></Transport>
+        <Transport><Id>SkipFwd</Id><ButtonType>SKIP_FWD</ButtonType>
+          <ReleaseCommand><Name>SKIP_FWD</Name><Type>PROTOCOL</Type></ReleaseCommand></Transport>
+      </Dashboard>
+      <DriverNotifications>
+        <Notification>
+          <Id>ConfirmDelete</Id>
+          <CancelButton><Name>Cancel</Name><Command><Name>CancelDelete</Name><Type>PROTOCOL</Type></Command></CancelButton>
+          <Buttons>
+            <Button><Name>Delete</Name><Command><Name>ConfirmDelete</Name><Type>PROTOCOL</Type></Command></Button>
+            <Button><Name>Cancel</Name><Command><Name>CancelDelete</Name><Type>PROTOCOL</Type></Command></Button>
+          </Buttons>
+        </Notification>
+        <Notification>
+          <Id>Warn</Id>
+          <Buttons><Button><Name>OK</Name><Command><Name>WarnOk</Name><Type>PROTOCOL</Type></Command></Button></Buttons>
+        </Notification>
+        <Notification>
+          <Id>Saved</Id>
+          <Buttons><Button><Name>OK</Name><Command><Name>SavedOk</Name><Type>PROTOCOL</Type></Command></Button></Buttons>
+        </Notification>
+      </DriverNotifications>
+    </UI>
+  </capabilities>
+</devicedata>
