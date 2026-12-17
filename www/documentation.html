@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio Garden — ande-box — Control4 Driver</title>
+<style>
+  :root { --green:#2FE066; --bg:#0D1411; --panel:#141C18; --line:#22302A; --text:#DDE7E1; --dim:#93A79B; }
+  body { margin:0; padding:32px 20px 64px; background:var(--bg); color:var(--text);
+         font:15px/1.6 "Segoe UI",Roboto,Arial,sans-serif; }
+  .wrap { max-width:900px; margin:0 auto; }
+  header { display:flex; align-items:center; gap:18px; border-bottom:1px solid var(--line); padding-bottom:20px; }
+  header img { width:72px; height:72px; }
+  h1 { margin:0; font-size:26px; font-weight:600; }
+  .sub { color:var(--dim); font-size:14px; margin-top:4px; }
+  h2 { color:var(--green); font-size:18px; margin:34px 0 10px; font-weight:600; }
+  h3 { font-size:15px; margin:20px 0 6px; }
+  p, li { color:var(--text); }
+  ul { padding-left:20px; }
+  code { background:var(--panel); border:1px solid var(--line); border-radius:4px; padding:1px 5px;
+         font-family:Consolas,Monaco,monospace; font-size:13px; color:var(--green); }
+  pre { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:14px;
+        overflow-x:auto; font-family:Consolas,Monaco,monospace; font-size:13px; color:var(--text); }
+  pre code { background:none; border:0; padding:0; color:var(--text); }
+  table { width:100%; border-collapse:collapse; margin:10px 0 4px; font-size:14px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--green); font-weight:600; }
+  .note { background:var(--panel); border-left:3px solid var(--green); border-radius:6px;
+          padding:12px 14px; margin:14px 0; color:var(--dim); font-size:14px; }
+  footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--line);
+           color:var(--dim); font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <img src="icons/device/device_140.png" alt="" onerror="this.style.display='none'">
+  <div>
+    <h1>Radio Garden</h1>
+    <div class="sub">Media Service driver for Control4 &middot; build 36 &middot; ande-box</div>
+  </div>
+</header>
+
+<p>Browse and play live radio from around the world through <strong>radio.garden</strong>.
+Browse by country and city, search by station name, paste any stream URL, save your own stations,
+mark favourites and recall recently played. Now Playing shows station logos and per-track cover art,
+with skip, resume, room favourites and a full automation API for programming and voice control.</p>
+
+<h2>Features</h2>
+<ul>
+  <li><strong>Browse</strong> — countries &rarr; cities &rarr; stations, from Radio Garden's worldwide catalogue (~13,000 places).</li>
+  <li><strong>Search</strong> — by station name, city or country; with search history. Pastes of a stream URL offer <em>Play this URL</em> and <em>Save to My Stations</em>.</li>
+  <li><strong>My Stations</strong> — your own saved streams: add, edit, delete, all from the Navigator.</li>
+  <li><strong>Favourites</strong> — heart any station; favourites sort first and have their own screen.</li>
+  <li><strong>Recently Played</strong> — driver history plus reporting to Control4's Recently Played.</li>
+  <li><strong>Room favourites</strong> — pin a station to a room's home screen.</li>
+  <li><strong>Now Playing</strong> — station logo, live track text and album cover, queue entry and transport.</li>
+  <li><strong>Transport</strong> — Play / Pause / Stop plus Skip Forward and Back through the list you played from.</li>
+  <li><strong>Per-room resume</strong> — each room remembers its last station, even after a controller restart.</li>
+  <li><strong>Automation</strong> — ExecuteCommand API and driver variables for programming, voice bridges and other drivers.</li>
+  <li><strong>Resilience</strong> — one automatic retry on a failed stream, endpoint cooldowns, bounded caches.</li>
+</ul>
+
+<h2>Requirements</h2>
+<ul>
+  <li>Control4 controller with digital-audio support (the driver uses the Media Service proxy and the controller's digital audio engine).</li>
+  <li>Internet access from the controller for the Radio Garden catalogue and streams.</li>
+  <li>Optional internet access to the artwork services listed below.</li>
+</ul>
+
+<h2>Installation</h2>
+<ol>
+  <li>Copy <code>radiogarden.c4z</code> into your Composer <em>Drivers</em> folder.</li>
+  <li>In Composer, add the <strong>Radio Garden</strong> driver to the project.</li>
+  <li>The digital audio connections bind automatically; connect the controller's audio output to the room(s) you want.</li>
+  <li>Open <strong>Listen &rarr; Radio Garden</strong> on a Navigator or the Control4 app.</li>
+</ol>
+<div class="note">Updating an existing installation: Composer caches device images. If the tile still shows an old icon after an update, refresh or re-add the device. Saved stations, favourites and history are stored per device and survive driver updates.</div>
+
+<h2>Using the driver</h2>
+<h3>Browse</h3>
+<p>The Browse tab lists <em>My Stations</em> followed by every country. Pick a country to see its cities, then a city to see its stations. Selecting a station starts playback and opens Now Playing.</p>
+
+<h3>Search (magnifier)</h3>
+<p>Tap the magnifier and type a station name, city or country. Pasting a full stream URL instead offers <em>Play this URL</em> and <em>Save to My Stations</em>. Previous searches are kept and can be deleted individually.</p>
+
+<h3>My Stations</h3>
+<ul>
+  <li><strong>Save Now Playing to My Stations</strong> — saves the station currently playing.</li>
+  <li><strong>Favourites&hellip;</strong> — everything marked with a heart.</li>
+  <li><strong>Recently Played&hellip;</strong> — the last 30 stations, with a Clear history option.</li>
+  <li><strong>Manage Stations&hellip;</strong> — edit or delete saved stations.</li>
+  <li><strong>Add Station&hellip;</strong> — enter a name and a stream URL. <code>.m3u</code>, <code>.m3u8</code> and <code>.pls</code> playlists are resolved automatically.</li>
+</ul>
+
+<h3>Now Playing and transport</h3>
+<p>While a station plays you get Pause and Stop, plus Skip Back / Skip Forward when you played from a list (a city's stations, search results, My Stations or Favourites). Pause and Stop are handled by the room, so they genuinely stop the stream. Play resumes the room's last station and does nothing if it is already playing.</p>
+<div class="note">Live radio cannot be paused in the middle of a broadcast — pausing stops the stream and resuming reconnects to the live feed. This is normal for internet radio.</div>
+
+<h2>Properties</h2>
+<table>
+  <tr><th>Property</th><th>Purpose</th></tr>
+  <tr><td>API Server</td><td>Radio Garden API base URL. Default <code>https://radio.garden/api</code>.</td></tr>
+  <tr><td>Debug Mode</td><td>Verbose logging to the Lua console. Leave Off in normal use.</td></tr>
+  <tr><td>History After Seconds</td><td>Listening time before a station is reported to Recently Played. 0 reports immediately.</td></tr>
+  <tr><td>Station Logos</td><td>Look up station logos from the radio-browser directory.</td></tr>
+  <tr><td>Track Artwork</td><td>Look up per-track cover art from the music directories.</td></tr>
+  <tr><td>Driver Version</td><td>Read-only. Installed driver version.</td></tr>
+  <tr><td>Places Loaded</td><td>Read-only. Number of cities/places in the loaded catalogue.</td></tr>
+  <tr><td>Last Update</td><td>Read-only. When the catalogue was last fetched.</td></tr>
+  <tr><td>Last Error</td><td>Read-only. Last catalogue or stream error; empty when healthy.</td></tr>
+  <tr><td>Track Info Error</td><td>Read-only. Last logo/artwork lookup problem.</td></tr>
+  <tr><td>Station Name / Station URL</td><td>Read-only input buffers used by the Navigator Add/Edit screens. Not editable in Composer.</td></tr>
+</table>
+
+<h3>Actions</h3>
+<ul>
+  <li><strong>Refresh Places Catalogue</strong> — re-fetch the country/city list.</li>
+  <li><strong>Print Driver Status</strong> — dump rooms, queues, counts and last errors to the Lua console.</li>
+</ul>
+
+<h2>Automation</h2>
+<h3>Commands</h3>
+<p>Send these to the driver device from programming, another driver, or a voice bridge. Replace <code>3848</code> with your driver's device id and <code>749</code> with the target room id.</p>
+<table>
+  <tr><th>Command</th><th>Parameters</th><th>Effect</th></tr>
+  <tr><td>PLAY_STATION</td><td>ROOM_ID, STATION</td><td>Play by saved-station id/name, favourite, last browsed list, or a Radio Garden search.</td></tr>
+  <tr><td>PLAY_URL</td><td>ROOM_ID, URL, TITLE (optional)</td><td>Play any stream URL; playlists are resolved.</td></tr>
+  <tr><td>PLAY_FAVORITE</td><td>ROOM_ID, STATION (optional)</td><td>Play a favourite, or the first one.</td></tr>
+  <tr><td>RESUME / PLAY_LAST</td><td>ROOM_ID</td><td>Resume the room's last station.</td></tr>
+  <tr><td>SKIP_FWD / SKIP_REV</td><td>ROOM_ID</td><td>Next / previous station in the current list.</td></tr>
+  <tr><td>STOP</td><td>ROOM_ID</td><td>Stop the room.</td></tr>
+  <tr><td>SAVE_CURRENT</td><td>ROOM_ID</td><td>Save what is playing to My Stations.</td></tr>
+  <tr><td>REFRESH_PLACES</td><td>&mdash;</td><td>Re-fetch the catalogue.</td></tr>
+  <tr><td>PRINT_STATUS</td><td>&mdash;</td><td>Print diagnostics.</td></tr>
+</table>
+<pre><code>C4:SendToDevice(3848, "PLAY_STATION", { ROOM_ID = "749", STATION = "LBC London News" })
+C4:SendToDevice(3848, "PLAY_URL",     { ROOM_ID = "749", URL = "http://example.com/stream.mp3", TITLE = "My stream" })
+C4:SendToDevice(3848, "RESUME",       { ROOM_ID = "749" })
+C4:SendToDevice(3848, "STOP",         { ROOM_ID = "749" })</code></pre>
+<p><code>ALICE_PLAY</code> is accepted as an alias of <code>PLAY_STATION</code> for voice bridges.</p>
+
+<h3>Variables</h3>
+<p>Available under the driver in Composer programming (for example, <em>when the variable changes</em>).</p>
+<table>
+  <tr><th>Variable</th><th>Type</th><th>Meaning</th></tr>
+  <tr><td>CurrentRoom</td><td>String</td><td>Room id of the most recently active room.</td></tr>
+  <tr><td>CurrentStation</td><td>String</td><td>Station name.</td></tr>
+  <tr><td>CurrentTrack</td><td>String</td><td>Live track text, when the stream provides it.</td></tr>
+  <tr><td>CurrentArtist</td><td>String</td><td>Artist, when the track text can be split.</td></tr>
+  <tr><td>CurrentURL</td><td>String</td><td>Stream URL.</td></tr>
+  <tr><td>CurrentArtURL</td><td>String</td><td>Artwork currently displayed.</td></tr>
+  <tr><td>Playing</td><td>Boolean</td><td>Whether that room is playing.</td></tr>
+  <tr><td>MyStationCount / FavoriteCount / PlacesCount</td><td>Number</td><td>Saved stations, favourites, loaded places.</td></tr>
+  <tr><td>Room_&lt;id&gt;_Station / _Track / _URL / _Playing</td><td>String / Boolean</td><td>Per-room state, created when the room first plays.</td></tr>
+</table>
+
+<h2>Artwork and metadata sources</h2>
+<ul>
+  <li><strong>Catalogue and streams</strong> — radio.garden public API.</li>
+  <li><strong>Station logos</strong> — radio-browser.info community directory (three mirrors, cached 30 days).</li>
+  <li><strong>Track covers</strong> — iTunes Search API, then Deezer, then MusicBrainz / Cover Art Archive (cached 7 days).</li>
+  <li><strong>Track text</strong> — the station's own in-stream metadata, repaired for encoding and filtered for junk.</li>
+</ul>
+<p>All of these are free, key-less public services. Coverage is not universal: talk stations, jingles and DJ mixes usually have no release artwork, so the station logo or the Radio Garden globe is shown instead. Unavailable endpoints are put into a cooldown rather than retried on every event.</p>
+
+<h2>Troubleshooting</h2>
+<table>
+  <tr><th>Symptom</th><th>What to check</th></tr>
+  <tr><td>No stations in Browse</td><td><em>Places Loaded</em> and <em>Last Error</em>; the controller needs internet access to radio.garden.</td></tr>
+  <tr><td>A station will not play</td><td>The station may be offline or geo-blocked. The driver retries once, then shows a <em>Stream failed</em> notice.</td></tr>
+  <tr><td>No logos or covers</td><td><em>Track Info Error</em>; check <em>Station Logos</em> / <em>Track Artwork</em> are On. Many stations simply have no artwork.</td></tr>
+  <tr><td>Search tab looks empty</td><td>Search is opened with the magnifier button, which supplies the query.</td></tr>
+  <tr><td>Old device icon</td><td>Composer caches device images — refresh or re-add the device.</td></tr>
+  <tr><td>Anything else</td><td>Set <em>Debug Mode</em> to On, reproduce, and run the <em>Print Driver Status</em> action; send the Lua output.</td></tr>
+</table>
+
+<h2>Notes and limitations</h2>
+<ul>
+  <li>Station management is done entirely in the Navigator; Composer only holds settings and diagnostics.</li>
+  <li>Live streams cannot be truly paused or rewound.</li>
+  <li>Track text and artwork depend on what each station broadcasts and what the directories contain.</li>
+  <li>This driver is an independent client and is not affiliated with or endorsed by Radio Garden.</li>
+</ul>
+
+<h2>Version history</h2>
+<table>
+  <tr><th>Builds</th><th>Milestone</th></tr>
+  <tr><td>19&ndash;20</td><td>Station editing moved out of Composer into the Navigator.</td></tr>
+  <tr><td>21&ndash;23</td><td>Correct icon layout under <code>www/</code>; device, branding and sized list images.</td></tr>
+  <tr><td>24&ndash;25</td><td>Now Playing queue and media-info plumbing.</td></tr>
+  <tr><td>26&ndash;28</td><td>Station logos and per-track cover art with fallbacks.</td></tr>
+  <tr><td>29&ndash;30</td><td>Transport corrected; station-ident filtering; icon sizing.</td></tr>
+  <tr><td>31</td><td>Status properties, stream retry, endpoint cooldowns, encoding repair, cache pruning.</td></tr>
+  <tr><td>32</td><td>Skip, search history, recently played, service favourites.</td></tr>
+  <tr><td>33</td><td>Automation API, driver variables, per-room resume.</td></tr>
+  <tr><td>34&ndash;35</td><td>Browse / My Stations tabs; performance and consolidation pass.</td></tr>
+  <tr><td>36</td><td>This documentation.</td></tr>
+</table>
+
+<h2>About this driver</h2>
+<table>
+  <tr><th>Manufacturer</th><td>ande-box</td></tr>
+  <tr><th>Creator / Development</th><td>QWEN/ande-box</td></tr>
+  <tr><th>Product</th><td>Radio Garden — Media Service driver for Control4</td></tr>
+  <tr><th>Model</th><td>Radio Garden</td></tr>
+  <tr><th>Version</th><td>Build 36</td></tr>
+  <tr><th>Copyright</th><td>Copyright 2026</td></tr>
+</table>
+
+<footer>
+  Radio Garden — Media Service driver for Control4 &middot; build 36<br>
+  Manufacturer: ande-box &middot; Creator: QWEN/ande-box &middot; Copyright 2026.<br>
+  Uses public data from radio.garden, radio-browser.info, iTunes, Deezer, MusicBrainz and Cover Art Archive.
+  Not affiliated with or endorsed by Radio Garden. All trademarks belong to their respective owners.
+</footer>
+
+</div>
+</body>
+</html>
